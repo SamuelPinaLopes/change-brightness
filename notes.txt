@@ -12,3 +12,4 @@ Simple roadmap
 -make it run in background
 -polish (fade, config,UI)
 
+do time stuffs: check the datetime documentation
