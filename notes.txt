@@ -13,3 +13,32 @@ Simple roadmap
 -polish (fade, config,UI)
 
 do time stuffs: check the datetime documentation
+
+
+
+
+
+
+
+
+
+Best beginner path for you
+
+1 try ls /sys/class/backlight/intel_backlight (use | -> pipe and tee in command line)
+2 change brightness manually with echo
+3 write a python script
+4 then try C++
+
+Simple roadmap
+-make it dim after fixed time
+-add idle detection
+-handle wayland (if needed)
+-make it run in background
+-polish (fade, config,UI)
+
+
+
+logic to use:
+if time is 20:00 hours = check the brightness and if it's too much bright, down it
+if time is 20:30 hours = check the brightness, down it for a half of last brightness I setted
+if time is 21:00 hours = check the brightness, down it to 0 and any time I try to go up a little bit, change it to 0 again 
