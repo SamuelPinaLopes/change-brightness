@@ -30,7 +30,7 @@ while True:
     time.sleep(1.5)
 
     # check if is the hour to change the value
-    if time_hour.hour == 15 :
+    if time_hour.hour == 22:
         
         # open the brightness setting file
         with open('/sys/class/backlight/intel_backlight/brightness', 'r') as brightness:
@@ -44,5 +44,3 @@ while True:
                 print('change it down to 800')
                 # the value I let here was 800
         break
-
-break
