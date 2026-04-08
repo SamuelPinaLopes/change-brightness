@@ -44,6 +44,21 @@ if time is 20:30 hours = check the brightness, down it for a half of last bright
 if time is 21:00 hours = check the brightness, down it to 0 and any time I try to go up a little bit, change it to 0 again 
 
 
+# reading the current value in brightness
+with open('/sys/class/backlight/intel_backlight/brightness', 'r') as brightness:
+    current_brightness = (brightness.read()).replace('\n', '')
+    pass
+
+# writting something in the current value in brightness
+with open('/sys/class/backlight/intel_backlight/brightness', 'w') as brightness:
+    brightness.write(value_write)
+    pass
+
+
 
 IMPORTANT NOTE:
-you CANNOT read a file more then two times because you'll lose the file.
+- you CANNOT read a file more then two times because you'll lose the file.
+- you need to pass a string for everything you passed to open.
+- DONT USE 0 AS A VALUE, you'll get a black screen.
+
+
