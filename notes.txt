@@ -67,6 +67,7 @@ Restart=always
 
 [Install]
 WantedBy=default.target
+# if you are using relative paths use this instead: WorkingDirectory = /home/your_user/programs/brightness
 
 ⚠️ Replace:
 
@@ -81,7 +82,8 @@ systemctl --user start brightness.service
 systemctl --user status brightness.service
 systemctl --user stop brightness.service
 journalctl --user -u brightness.service
-
+systemctl --user disable brightness.service
+systemctl --user restart brightness.service
 
 
 activate it with:
