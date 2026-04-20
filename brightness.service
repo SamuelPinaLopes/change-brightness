@@ -1,0 +1,11 @@
+[Unit]
+Description=Auto Brightness controller
+
+[Service]
+ExecStart=/usr/bin/python3 /home/samuel/coding/change-brightness/main.py
+Restart=always
+
+[Install]
+WantedBy=default.target
+
+# if you are using relative paths use this instead: WorkingDirectory = /home/your_user/programs/brightness

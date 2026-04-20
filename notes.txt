@@ -1,3 +1,10 @@
+IMPORTANT NOTE:
+- you CANNOT read a file more then two times because you'll lose the file.
+- you need to pass a string for everything you passed to open.
+- DONT USE 0 AS A VALUE, you'll get a black screen.
+- FOR BEST PRACTICE, use brightnessctl (install with sudo pacman -S brightnessctl)
+
+
 Best beginner path for you
 
 1 try ls /sys/class/backlight
@@ -16,28 +23,6 @@ do time stuffs: check the datetime documentation
 
 
 
-
-
-
-
-
-
-Best beginner path for you
-
-1 try ls /sys/class/backlight/intel_backlight (use | -> pipe and tee in command line)
-2 change brightness manually with echo
-3 write a python script
-4 then try C++
-
-Simple roadmap
--make it dim after fixed time
--add idle detection
--handle wayland (if needed)
--make it run in background
--polish (fade, config,UI)
-
-
-
 logic to use:
 if time is 20:00 hours = check the brightness and if it's too much bright, down it
 if time is 20:30 hours = check the brightness, down it for a half of last brightness I setted
@@ -48,17 +33,62 @@ if time is 21:00 hours = check the brightness, down it to 0 and any time I try t
 with open('/sys/class/backlight/intel_backlight/brightness', 'r') as brightness:
     current_brightness = (brightness.read()).replace('\n', '')
     pass
-
 # writting something in the current value in brightness
 with open('/sys/class/backlight/intel_backlight/brightness', 'w') as brightness:
     brightness.write(value_write)
     pass
 
+HOW TO RUN IT IN BACKGROUND?
 
 
-IMPORTANT NOTE:
-- you CANNOT read a file more then two times because you'll lose the file.
-- you need to pass a string for everything you passed to open.
-- DONT USE 0 AS A VALUE, you'll get a black screen.
+
+TEMPORARY WAY
+python your_program.py &
+& → runs it in the background
+You still see output in the terminal
+
+To keep it running RUNNING AFTER CLOSE the terminal:
+
+nohup python your_program.py &
 
 
+
+
+
+BACKGROUND SERVICE
+nano ~/.config/systemd/user/brightness.service
+Step 2: Add this
+[Unit]
+Description=Brightness Controller
+
+[Service]
+ExecStart=/usr/bin/python /home/your_user/your_program.py
+Restart=always
+
+[Install]
+WantedBy=default.target
+
+⚠️ Replace:
+
+/home/your_user/your_program.py with your real path
+Step 3: Enable & start it
+systemctl --user daemon-reexec
+systemctl --user daemon-reload
+systemctl --user enable brightness.service
+systemctl --user start brightness.service
+
+🔍 Useful commands
+systemctl --user status brightness.service
+systemctl --user stop brightness.service
+journalctl --user -u brightness.service
+
+
+
+activate it with:
+systemctl --user daemon-reload
+systemctl --user enable brightness.service
+systemctl --user start brightness.service
+
+
+where .service files must be?
+~/.config/systemd/user/

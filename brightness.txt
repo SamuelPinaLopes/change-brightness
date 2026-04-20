@@ -1,0 +1,9 @@
+[Unit]
+Description=Brightness controller, it's a auto controller for my screen brightness.
+
+[Service]
+ExecStart=/usr/bin/python /home/samuel/coding/change-brightness/main.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
