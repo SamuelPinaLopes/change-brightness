@@ -8,4 +8,5 @@ Restart=always
 [Install]
 WantedBy=default.target
 
-if you are using relative paths use this instead: WorkingDirectory = /home/your_user/programs/brightness
+if you are using relative paths use this instead:
+WorkingDirectory = /home/your_user/programs/brightness

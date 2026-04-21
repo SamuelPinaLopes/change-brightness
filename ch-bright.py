@@ -26,7 +26,7 @@ while True:
         # open the brightness file and set the value
         with open('/sys/class/backlight/intel_backlight/brightness', 'w') as brightness:
             brightness.write("100")
-
+    
     # passing flags
     for flags in sys.argv[1:]:
         if flags == "-n" or flags == "--normal":
