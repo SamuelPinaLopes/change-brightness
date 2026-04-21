@@ -1,3 +1,4 @@
+import sys
 import datetime
 import time
 import subprocess
@@ -12,7 +13,6 @@ current_brightness = str()
 """ FUNCTIONS """
 def get_flags():
     if len(sys.argv) > 0:
-        import sys
         # check for each flag you have
         for flag in sys.argv[1:]:
             # if flag is to set something
@@ -31,20 +31,15 @@ def get_crrnt_bgt():
 get_flags()
 
 while True:
-    # get the current time in your laptop
-    current_brightness = get_crrnt_bgt()
     # wait a little
     time.sleep(0.6)
+    # get the current time in your laptop
+    current_brightness = get_crrnt_bgt()
     # check time
     time_now = datetime.datetime.now()
     # decreasing screen brightness
-    if (time_now.hour >= 20 and time_now.minute >= 30 or time_now.hour <= 6) or (current_brightness / max_value_bgt) * 100 > 10:
+    if (time_now.hour >= 20 and time_now.minute >= 30 or time_now.hour <= 6) and (int(current_brightness) / int(max_value_bgt)) * 100 > 10:
         # set the brightness
         subprocess.Popen(["brightnessctl", "set", "10%"])
     elif time_now.hour == 19:
         subprocess.Popen(["brightnessctl", "set", "20%"])
-    
-    if cont == 50:
-        break
-    else:
-        cont+=1
