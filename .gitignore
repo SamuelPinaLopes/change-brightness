@@ -2,4 +2,4 @@
 *.env
 *.service
 test-*.py
-brightness.txt
+bgt.txt

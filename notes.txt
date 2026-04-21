@@ -94,3 +94,18 @@ systemctl --user start brightness.service
 
 where .service files must be?
 ~/.config/systemd/user/
+
+
+
+BASIC COMMANDS of brightnessctl:
+Set brightness to a percentage:
+brightnessctl set 50%
+
+Increase brightness:
+brightnessctl set +10%
+
+Decrease brightness:
+brightnessctl set 10%-
+
+Set exact value (raw number):
+brightnessctl set 500
