@@ -109,3 +109,10 @@ brightnessctl set 10%-
 
 Set exact value (raw number):
 brightnessctl set 500
+
+Get current value in brightness:
+brightnessctl get
+(you'll need to make some calculations like: (current_value / total) * 100, to know how much is it in percent)
+
+Get the max value:
+brightnessctl max
