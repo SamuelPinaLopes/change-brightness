@@ -1,5 +1,29 @@
 import datetime
 import time
+import subprocess
+
+""" FUNCTIONS """
+
+def get_flags(current_brightness):
+    import sys
+    for flag in sys.argv[1:]:
+        # if flag is to set something
+        if flag[:-( len(flag)-6 )] == "--set=" or flag[:-(len(flag)-3)] == "-s=":
+            subprocess.Popen(["brightnessctl", "set", "20%"])
+        elif flag == '--restore' or flag == '-r':
+            subprocess.Popen(["brightnessctl", "set", f"{current_brightness}%"])
+
+
+""" MAIN PROGRAM """
+
+get_flags()
+#light_process = subprocess.Popen(
+#    ["brightnessctl", "set", "10%"]
+#)
+
+"""
+import datetime
+import time
 import sys
 
 # variables
@@ -43,3 +67,4 @@ while True:
                 raise ValueError("mission value after --set")
             with open("/sys/class/backlight/intel_backlight/brightness", 'w') as file:
                 file.write(value)
+"""
