@@ -89,7 +89,7 @@ systemctl --user restart brightness.service
 activate it with:
 systemctl --user daemon-reload
 systemctl --user enable brightness.service
-systemctl --user start brightness.service
+systemctl --user start brig htness.service
 
 
 where .service files must be?
@@ -116,3 +116,5 @@ brightnessctl get
 
 Get the max value:
 brightnessctl max
+
+to transform % in raw number use: (% / 100) * max_value
