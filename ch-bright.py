@@ -32,4 +32,3 @@ while True:
         subprocess.Popen(["brightnessctl", "set", "5%"])
     elif time_now.hour == 20 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1:
         subprocess.Popen(["brightnessctl", "set", "1"])
-    
