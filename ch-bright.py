@@ -17,7 +17,7 @@ def get_crrnt_bgt():
 
 while True:
     # wait a little
-    time.sleep(0.6)
+    time.sleep(0.5)
 
     # get the current time in your laptop
     current_brightness = get_crrnt_bgt()

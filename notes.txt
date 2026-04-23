@@ -118,3 +118,18 @@ Get the max value:
 brightnessctl max
 
 to transform % in raw number use: (% / 100) * max_value
+
+
+WHAT MEANS PRESET EANBLE?
+ It reflects the policy defined in system preset files (e.g., systemd.preset(5)) rather than the service's current runtime status. 
+
+For example, in the output disabled; preset: enabled, the service is currently disabled
+(not set to start automatically), but the preset: enabled tells you that it should have
+been enabled by default upon installation.  This mismatch indicates that an administrator
+or user has manually disabled the service after its initial installation. Conversely, if
+a service shows enabled; preset: disabled, it means the service is currently active on boot
+but was not configured to start by default by the vendor. 
+
+Preset represents the vendor/distribution policy for how a service should behave out-of-the-box. 
+It is distinct from the current Loaded state (which shows if the service is currently enabled/disabled). 
+The term "preset" is the modern equivalent of the older "vendor preset" label. 
