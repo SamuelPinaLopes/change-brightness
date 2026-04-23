@@ -15,7 +15,7 @@ def get_crrnt_bgt():
 
 """ MAIN PROGRAM """
 
-while True:
+while True: # loop to check the time and adjust brightness accordingly
     # wait a little
     time.sleep(0.5)
 
@@ -26,9 +26,9 @@ while True:
     time_now = datetime.datetime.now()
     
     # decreasing screen brightness
-    if time_now.hour == 19 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 15:
+    if time_now.hour == 19 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 15: # change for 10% if time is 7:30 PM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "10%"])
-    elif time_now.hour == 20 and time_now.minute >= 0 and (int(current_brightness) / int(max_value_bgt)) * 100 > 10:
+    elif time_now.hour == 20 and time_now.minute >= 0 and (int(current_brightness) / int(max_value_bgt)) * 100 > 10: # change for 5% if time is 8:00 PM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "5%"])
-    elif time_now.hour == 20 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1:
+    elif time_now.hour == 20 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1: # change for 1% if time is 8:30 PM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "1"])
