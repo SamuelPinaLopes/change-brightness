@@ -27,8 +27,8 @@ while True:
     
     # decreasing screen brightness
     if time_now.hour == 19 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 15:
-        subprocess.Popen(["brightnessctl", "set", "10%"])
+        subprocess.Popen(["/usr/bin/brightnessctl", "set", "10%"])
     elif time_now.hour == 20 and time_now.minute >= 0 and (int(current_brightness) / int(max_value_bgt)) * 100 > 10:
-        subprocess.Popen(["brightnessctl", "set", "5%"])
+        subprocess.Popen(["/usr/bin/brightnessctl", "set", "5%"])
     elif time_now.hour == 20 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1:
-        subprocess.Popen(["brightnessctl", "set", "1"])
+        subprocess.Popen(["/usr/bin/brightnessctl", "set", "1"])
