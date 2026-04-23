@@ -135,3 +135,5 @@ It is distinct from the current Loaded state (which shows if the service is curr
 The term "preset" is the modern equivalent of the older "vendor preset" label.
 
 finally, it worked!
+Note: if git don't let you push your things to github, use -f option (-f means force like --force). if
+git don't let you send your commit because history different, for now use = git push origin YOUR_BRANCH_NAME --force
