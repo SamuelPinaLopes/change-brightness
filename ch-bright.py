@@ -26,9 +26,14 @@ while True: # loop to check the time and adjust brightness accordingly
     time_now = datetime.datetime.now()
     
     # decreasing screen brightness
-    if time_now.hour == 19 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 15: # change for 10% if time is 7:30 PM
+    if time_now.hour == 18 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 15: # change for 10% if time is 6:30 PM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "10%"])
-    elif time_now.hour == 20 and time_now.minute >= 0 and (int(current_brightness) / int(max_value_bgt)) * 100 > 10: # change for 5% if time is 8:00 PM
+    
+    elif time_now.hour == 19 and (int(current_brightness) / int(max_value_bgt)) * 100 > 10: # change for 5% if time is 7:00 PM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "5%"])
-    elif time_now.hour == 20 and time_now.minute >= 30 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1: # change for 1% if time is 8:30 PM
+        
+    elif time_now.hour >= 20 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1: # change for 1% if time is 8:00 PM
+        subprocess.Popen(["/usr/bin/brightnessctl", "set", "1"])
+
+    elif time_now.hour <= 7 and (int(current_brightness) / int(max_value_bgt)) * 100 > 1: # keep it on 0% until it's 7:00 AM
         subprocess.Popen(["/usr/bin/brightnessctl", "set", "1"])

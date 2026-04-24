@@ -138,3 +138,4 @@ finally, it worked!
 Note: if git don't let you push your things to github, use -f option (-f means force like --force). if
 git don't let you send your commit because history different, for now use = git push origin YOUR_BRANCH_NAME --force
  sometimes git is stressful
+ I gave up trying to merge the stuffs because I messed up my history on branch main
