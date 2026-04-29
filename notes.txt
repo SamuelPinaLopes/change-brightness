@@ -139,3 +139,14 @@ Note: if git don't let you push your things to github, use -f option (-f means f
 git don't let you send your commit because history different, for now use = git push origin YOUR_BRANCH_NAME --force
  sometimes git is stressful
  I gave up trying to merge the stuffs because I messed up my history on branch main
+
+
+Problems to fix / bug found
+- after 10 minutes (time setted in settings), the windows manager changes the brightness down a bit to prepare to sleep,
+i need to make this program affect the wm/system as well. when i press some f keys they should show the last brightness
+value i let when setting before the program starts to decrease brightness. (both keys f4 and f5)
+And when i move my mouse after that minutes settings in settings before, it doesn't high the brightness again.
+- add fade decreasing
+- add notifications of what the program is doing, like decreasing for a specific value, when restoring the brightness.
+- add a way to easylly disable the program and enable it again
+
