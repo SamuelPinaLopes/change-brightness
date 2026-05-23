@@ -1,5 +1,6 @@
 *.log
-
 *.env
-
-*.service
+builds/
+archive/
+tmp/
+tests/
