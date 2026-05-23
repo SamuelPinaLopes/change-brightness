@@ -3,5 +3,3 @@
 *.env
 
 *.service
-
-test-*.py
