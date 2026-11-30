@@ -1,0 +1,152 @@
+IMPORTANT NOTE:
+- you CANNOT read a file more then two times because you'll lose the file.
+- you need to pass a string for everything you passed to open.
+- DONT USE 0 AS A VALUE, you'll get a black screen.
+- FOR BEST PRACTICE, use brightnessctl (install with sudo pacman -S brightnessctl)
+
+
+Best beginner path for you
+
+1 try ls /sys/class/backlight
+2 change brightness manually with echo
+3 write a python script
+4 then try C++
+
+Simple roadmap
+-make it dim after fixed time
+-add idle detection
+-handle wayland (if needed)
+-make it run in background
+-polish (fade, config,UI)
+
+do time stuffs: check the datetime documentation
+
+
+
+logic to use:
+if time is 20:00 hours = check the brightness and if it's too much bright, down it
+if time is 20:30 hours = check the brightness, down it for a half of last brightness I setted
+if time is 21:00 hours = check the brightness, down it to 0 and any time I try to go up a little bit, change it to 0 again 
+
+
+# reading the current value in brightness
+with open('/sys/class/backlight/intel_backlight/brightness', 'r') as brightness:
+    current_brightness = (brightness.read()).replace('\n', '')
+    pass
+# writting something in the current value in brightness
+with open('/sys/class/backlight/intel_backlight/brightness', 'w') as brightness:
+    brightness.write(value_write)
+    pass
+
+HOW TO RUN IT IN BACKGROUND?
+
+
+
+TEMPORARY WAY
+python your_program.py &
+& → runs it in the background
+You still see output in the terminal
+
+To keep it running RUNNING AFTER CLOSE the terminal:
+
+nohup python your_program.py &
+
+
+
+
+
+BACKGROUND SERVICE
+nano ~/.config/systemd/user/brightness.service
+Step 2: Add this
+[Unit]
+Description=Brightness Controller
+
+[Service]
+ExecStart=/usr/bin/python /home/your_user/your_program.py
+Restart=always
+
+[Install]
+WantedBy=default.target
+# if you are using relative paths use this instead: WorkingDirectory = /home/your_user/programs/brightness
+
+⚠️ Replace:
+
+/home/your_user/your_program.py with your real path
+Step 3: Enable & start it
+systemctl --user daemon-reexec
+systemctl --user daemon-reload
+systemctl --user enable brightness.service
+systemctl --user start brightness.service
+
+🔍 Useful commands
+systemctl --user status brightness.service
+systemctl --user stop brightness.service
+journalctl --user -u brightness.service
+systemctl --user disable brightness.service
+systemctl --user restart brightness.service
+
+
+activate it with:
+systemctl --user daemon-reload
+systemctl --user enable brightness.service
+systemctl --user start brig htness.service
+
+
+where .service files must be?
+~/.config/systemd/user/
+
+
+
+BASIC COMMANDS of brightnessctl:
+Set brightness to a percentage:
+brightnessctl set 50%
+
+Increase brightness:
+brightnessctl set +10%
+
+Decrease brightness:
+brightnessctl set 10%-
+
+Set exact value (raw number):
+brightnessctl set 500
+
+Get current value in brightness:
+brightnessctl get
+(you'll need to make some calculations like: (current_value / total) * 100, to know how much is it in percent)
+
+Get the max value:
+brightnessctl max
+
+to transform % in raw number use: (% / 100) * max_value
+
+
+WHAT MEANS PRESET EANBLE?
+ It reflects the policy defined in system preset files (e.g., systemd.preset(5)) rather than the service's current runtime status. 
+
+For example, in the output disabled; preset: enabled, the service is currently disabled
+(not set to start automatically), but the preset: enabled tells you that it should have
+been enabled by default upon installation.  This mismatch indicates that an administrator
+or user has manually disabled the service after its initial installation. Conversely, if
+a service shows enabled; preset: disabled, it means the service is currently active on boot
+but was not configured to start by default by the vendor. 
+
+Preset represents the vendor/distribution policy for how a service should behave out-of-the-box. 
+It is distinct from the current Loaded state (which shows if the service is currently enabled/disabled). 
+The term "preset" is the modern equivalent of the older "vendor preset" label.
+
+finally, it worked!
+Note: if git don't let you push your things to github, use -f option (-f means force like --force). if
+git don't let you send your commit because history different, for now use = git push origin YOUR_BRANCH_NAME --force
+ sometimes git is stressful
+ I gave up trying to merge the stuffs because I messed up my history on branch main
+
+
+Problems to fix / bug found
+- after 10 minutes (time setted in settings), the windows manager changes the brightness down a bit to prepare to sleep,
+i need to make this program affect the wm/system as well. when i press some f keys they should show the last brightness
+value i let when setting before the program starts to decrease brightness. (both keys f4 and f5)
+And when i move my mouse after that minutes settings in settings before, it doesn't high the brightness again.
+- add fade decreasing
+- add notifications of what the program is doing, like decreasing for a specific value, when restoring the brightness.
+- add a way to easylly disable the program and enable it again
+

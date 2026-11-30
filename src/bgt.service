@@ -1,0 +1,12 @@
+[Unit]
+Description=Auto Brightness Script
+
+[Service]
+ExecStart=/usr/bin/python3 /home/youruser/script.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+
+[Absolut Paths]
+WorkingDirectory=/home/youruser/yourproject
